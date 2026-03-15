@@ -1,0 +1,38 @@
+version: "3"
+
+tasks:
+  server:
+    desc: Start the Git RPC backend server (port 3001) Some file
+    cmd: npx ts-node packages/server/httpAdapter.ts
+
+  web:
+    desc: Start the Vite React frontend (port 5173)
+    dir: web
+    cmd: npx vite --host
+
+  dev:
+    desc: Start both backend and frontend in parallel
+    deps: [server, web]
+
+  install:
+    desc: Install dependencies for both root and web
+    cmds:
+      - npm install
+      - cmd: npm install
+        dir: web
+
+  build:
+    desc: Build the frontend for production
+    dir: web
+    cmds:
+      - npx tsc -b
+      - npx vite build
+
+  typecheck:
+    desc: Run TypeScript type checking on root project
+    cmd: npx tsc --noEmit
+
+  typecheck:web:
+    desc: Run TypeScript type checking on web
+    dir: web
+    cmd: npx tsc -b --noEmit
